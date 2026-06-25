@@ -15,7 +15,7 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq" className="py-24 relative overflow-hidden bg-[#050816]">
+    <section id="faq" className="section-padding relative overflow-hidden bg-[#050816]">
       {/* Background decoration */}
       <div className="absolute top-1/3 left-0 w-[300px] h-[300px] rounded-full bg-[#0A56FF]/3 blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/3 right-0 w-[300px] h-[300px] rounded-full bg-[#A855F7]/3 blur-[100px] pointer-events-none" />

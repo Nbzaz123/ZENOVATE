@@ -1441,13 +1441,92 @@ body.light .sticky-cta h4 {
 }
 
 /* ========================================
+   3D UNIVERSE RESPONSIVE VARIABLES
+   ======================================== */
+.hero-universe {
+  --universe-size: 480px;
+  --sphere-center-size: 176px;
+  --sphere-side-size: 80px;
+  --sphere-offset: 140px;
+  --ring-center-size: 320px;
+  --ring-side-size: 170px;
+  --ring-connect-w: 440px;
+  --ring-connect-h: 100px;
+  width: var(--universe-size);
+  height: var(--universe-size);
+}
+
+.about-universe {
+  --universe-size: 400px;
+  --sphere-center-size: 144px;
+  --sphere-side-size: 56px;
+  --sphere-offset: 140px;
+  --ring-center-size: 240px;
+  --ring-side-size: 120px;
+  --ring-connect-w: 256px;
+  --ring-connect-h: 70px;
+  width: var(--universe-size);
+  height: var(--universe-size);
+}
+
+/* Tablet (md) styling */
+@media (max-width: 1024px) {
+  .hero-universe {
+    --universe-size: 380px;
+    --sphere-center-size: 130px;
+    --sphere-side-size: 60px;
+    --sphere-offset: 110px;
+    --ring-center-size: 250px;
+    --ring-side-size: 130px;
+    --ring-connect-w: 350px;
+    --ring-connect-h: 80px;
+  }
+
+  .about-universe {
+    --universe-size: 340px;
+    --sphere-center-size: 120px;
+    --sphere-side-size: 48px;
+    --sphere-offset: 110px;
+    --ring-center-size: 200px;
+    --ring-side-size: 100px;
+    --ring-connect-w: 220px;
+    --ring-connect-h: 60px;
+  }
+}
+
+/* Mobile (max-width: 767px) styling */
+@media (max-width: 767px) {
+  .hero-universe {
+    --universe-size: 280px;
+    --sphere-center-size: 96px;
+    --sphere-side-size: 40px;
+    --sphere-offset: 75px;
+    --ring-center-size: 180px;
+    --ring-side-size: 90px;
+    --ring-connect-w: 240px;
+    --ring-connect-h: 55px;
+  }
+
+  .about-universe {
+    --universe-size: 260px;
+    --sphere-center-size: 80px;
+    --sphere-side-size: 32px;
+    --sphere-offset: 65px;
+    --ring-center-size: 150px;
+    --ring-side-size: 70px;
+    --ring-connect-w: 200px;
+    --ring-connect-h: 45px;
+  }
+}
+
+/* ========================================
    DEDICATED MOBILE OVERRIDES (320px - 767px)
    ======================================== */
 @media (max-width: 767px) {
   /* Spacing overrides */
   .section-padding {
-    padding-top: 100px !important;
-    padding-bottom: 100px !important;
+    padding-top: 80px !important;
+    padding-bottom: 80px !important;
   }
   .section-container {
     padding-left: 20px !important;
@@ -1491,6 +1570,12 @@ body.light .sticky-cta h4 {
     justify-content: center !important;
     border-radius: 0.875rem !important;
   }
+
+  /* Specific override for the navbar CTA button on mobile to prevent overflow */
+  .nav-cta-btn {
+    padding: 0 1.25rem !important;
+    font-size: 1rem !important;
+  }
   
   /* Input form elements */
   input.form-input,
@@ -1511,6 +1596,6 @@ body.light .sticky-cta h4 {
 
   /* Additional breathing spaces */
   .glow-card {
-    padding: 1.5rem !important; /* 24px padding on mobile */
+    padding: 1.25rem !important; /* 20px padding on mobile */
   }
 }

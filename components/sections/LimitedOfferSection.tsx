@@ -66,13 +66,13 @@ export default function LimitedOfferSection() {
   }, []);
 
   return (
-    <section id="special-offer" className="py-24 relative overflow-hidden bg-[#050816]">
+    <section id="special-offer" className="section-padding relative overflow-hidden bg-[#050816]">
       {/* Background aurora effect */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-gradient-to-r from-[#0A56FF]/10 to-[#A855F7]/10 blur-[130px] pointer-events-none" />
 
       <div className="section-container relative z-10">
         <ScrollReveal>
-          <div className="max-w-4xl mx-auto rounded-3xl p-8 md:p-16 border border-white/10 relative overflow-hidden bg-[#0A0F24]/60 backdrop-blur-2xl shadow-2xl">
+          <div className="max-w-4xl mx-auto rounded-3xl p-5 md:p-16 border border-white/10 relative overflow-hidden bg-[#0A0F24]/60 backdrop-blur-2xl shadow-2xl">
             {/* Ambient border glow */}
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#0A56FF] to-transparent" />
 

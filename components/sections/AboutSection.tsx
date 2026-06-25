@@ -64,6 +64,26 @@ export default function AboutSection() {
   // Orbit angle ref
   const orbitAngle = useRef(0);
   
+  // Dynamic orbit radius calculation for mobile-first responsiveness
+  const radiusRef = useRef(140);
+  useEffect(() => {
+    const updateRadius = () => {
+      const width = window.innerWidth;
+      if (width < 480) {
+        radiusRef.current = 70;
+      } else if (width < 768) {
+        radiusRef.current = 95;
+      } else if (width < 1025) {
+        radiusRef.current = 110;
+      } else {
+        radiusRef.current = 140;
+      }
+    };
+    updateRadius();
+    window.addEventListener('resize', updateRadius);
+    return () => window.removeEventListener('resize', updateRadius);
+  }, []);
+  
   // 3D Tilt state refs (damped physics)
   const targetTiltX = useRef(0);
   const targetTiltY = useRef(0);
@@ -95,14 +115,14 @@ export default function AboutSection() {
         const angle = orbitAngle.current + (idx * Math.PI * 2) / ORBIT_ICONS.length;
         
         // 3D coordinate calculation
-        const x = 140 * Math.cos(angle);
-        const y = 140 * Math.sin(angle) * 0.45;
-        const z = 140 * Math.sin(angle) * 0.9;
+        const x = radiusRef.current * Math.cos(angle);
+        const y = radiusRef.current * Math.sin(angle) * 0.45;
+        const z = radiusRef.current * Math.sin(angle) * 0.9;
 
         // Perspective scaling and opacity
-        const orbitScale = 0.85 + (z / 140) * 0.15;
-        const opacity = 0.3 + ((z + 140) / 280) * 0.7;
-        const blurAmount = z < 0 ? Math.min(2, Math.abs(z) / 70) : 0;
+        const orbitScale = 0.85 + (z / radiusRef.current) * 0.15;
+        const opacity = 0.3 + ((z + radiusRef.current) / (radiusRef.current * 2)) * 0.7;
+        const blurAmount = z < 0 ? Math.min(2, Math.abs(z) / (radiusRef.current / 2)) : 0;
 
         // Scale up on hover
         const isHoveredIcon = hoveredIconIndexRef.current === idx;
@@ -167,10 +187,10 @@ export default function AboutSection() {
           
           {/* Left: Interactive 3D Sphere (visual replacement for the box) */}
           <ScrollReveal direction="left">
-            <div className="w-full flex justify-center items-center relative h-[260px] sm:h-[340px] lg:h-[420px] overflow-visible my-10 lg:my-0">
+            <div className="w-full flex justify-center items-center relative overflow-visible mt-0 mb-6 lg:my-0">
               <div
                 ref={containerRef}
-                className="relative w-[400px] h-[400px] flex items-center justify-center cursor-pointer select-none scale-[0.6] sm:scale-[0.8] lg:scale-100 origin-center shrink-0"
+                className="about-universe relative flex items-center justify-center cursor-pointer select-none origin-center shrink-0"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 style={{ perspective: '1000px' }}
@@ -184,8 +204,10 @@ export default function AboutSection() {
                   
                   {/* 1. Orbit Ring 1 (tilted horizontal) */}
                   <div
-                    className="absolute w-64 h-[70px] rounded-full border-[2.5px] border-[#0A56FF] pointer-events-none transition-opacity duration-500"
+                    className="absolute rounded-full border-[2.5px] border-[#0A56FF] pointer-events-none transition-opacity duration-500"
                     style={{
+                      width: 'var(--ring-connect-w)',
+                      height: 'var(--ring-connect-h)',
                       transform: 'rotateX(75deg) rotateY(0deg)',
                       boxShadow: '0 0 12px rgba(10,86,255,0.5), inset 0 0 12px rgba(10,86,255,0.3)',
                       opacity: isHovered ? 0.9 : 0.35,
@@ -194,8 +216,10 @@ export default function AboutSection() {
 
                   {/* 2. Orbit Ring 2 (tilted vertical center) */}
                   <div
-                    className="absolute w-60 h-60 rounded-full border-[2.5px] border-[#0A56FF] pointer-events-none transition-opacity duration-500 animate-spin-ring-1"
+                    className="absolute rounded-full border-[2.5px] border-[#0A56FF] pointer-events-none transition-opacity duration-500 animate-spin-ring-1"
                     style={{
+                      width: 'var(--ring-center-size)',
+                      height: 'var(--ring-center-size)',
                       boxShadow: '0 0 15px rgba(10,86,255,0.5), inset 0 0 15px rgba(10,86,255,0.3)',
                       opacity: isHovered ? 0.9 : 0.25,
                     }}
@@ -203,8 +227,10 @@ export default function AboutSection() {
 
                   {/* 3. Central Large Specular Sphere */}
                   <div
-                    className="relative w-36 h-36 rounded-full z-10 transition-all duration-500 flex items-center justify-center"
+                    className="relative rounded-full z-10 transition-all duration-500 flex items-center justify-center"
                     style={{
+                      width: 'var(--sphere-center-size)',
+                      height: 'var(--sphere-center-size)',
                       background: 'radial-gradient(circle at 35% 35%, #8ba3ff 0%, #0A56FF 25%, #001f80 60%, #000c33 100%)',
                       border: '1.5px solid rgba(255, 255, 255, 0.45)',
                       boxShadow: 'inset -10px -10px 20px rgba(0,0,0,0.9), inset 14px 14px 25px rgba(255,255,255,0.5), 0 15px 35px rgba(10,86,255,0.3), 0 0 25px rgba(10,86,255,0.2)',
@@ -213,8 +239,8 @@ export default function AboutSection() {
                     }}
                   >
                     {/* spec reflections */}
-                    <div className="absolute top-1.5 left-4.5 w-[80px] h-[40px] bg-gradient-to-b from-white/40 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
-                    <div className="absolute bottom-3 right-6 w-[45px] h-[22px] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1.5px] rotate-[-15deg] pointer-events-none" />
+                    <div className="absolute top-[8%] left-[10%] w-[55%] h-[25%] bg-gradient-to-b from-white/40 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
+                    <div className="absolute bottom-[10%] right-[10%] w-[30%] h-[15%] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1.5px] rotate-[-15deg] pointer-events-none" />
 
                     {/* inner core glow */}
                     <div

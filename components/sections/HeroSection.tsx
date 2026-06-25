@@ -57,6 +57,26 @@ export default function HeroSection() {
   const subRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
 
+  // Dynamic orbit radius calculation for mobile-first responsiveness
+  const radiusRef = useRef(180);
+  useEffect(() => {
+    const updateRadius = () => {
+      const width = window.innerWidth;
+      if (width < 480) {
+        radiusRef.current = 90;
+      } else if (width < 768) {
+        radiusRef.current = 110;
+      } else if (width < 1025) {
+        radiusRef.current = 135;
+      } else {
+        radiusRef.current = 180;
+      }
+    };
+    updateRadius();
+    window.addEventListener('resize', updateRadius);
+    return () => window.removeEventListener('resize', updateRadius);
+  }, []);
+
   // 1. Staggered text and 3D scene entrance (RUNS EXACTLY ONCE ON LOAD)
   useEffect(() => {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -92,14 +112,14 @@ export default function HeroSection() {
         const angle = orbitAngle.current + (idx * Math.PI * 2) / ORBIT_ICONS.length;
         
         // 3D coordinate calculation
-        const x = 180 * Math.cos(angle);
-        const y = 180 * Math.sin(angle) * 0.45;
-        const z = 180 * Math.sin(angle) * 0.9;
+        const x = radiusRef.current * Math.cos(angle);
+        const y = radiusRef.current * Math.sin(angle) * 0.45;
+        const z = radiusRef.current * Math.sin(angle) * 0.9;
 
         // Perspective scaling and opacity based on depth Z
-        const orbitScale = 0.85 + (z / 180) * 0.15;
-        const opacity = 0.3 + ((z + 180) / 360) * 0.7;
-        const blurAmount = z < 0 ? Math.min(2, Math.abs(z) / 90) : 0;
+        const orbitScale = 0.85 + (z / radiusRef.current) * 0.15;
+        const opacity = 0.3 + ((z + radiusRef.current) / (radiusRef.current * 2)) * 0.7;
+        const blurAmount = z < 0 ? Math.min(2, Math.abs(z) / (radiusRef.current / 2)) : 0;
 
         // Scale up on hover, otherwise keep orbit scale
         const isHoveredIcon = hoveredIconIndexRef.current === idx;
@@ -156,7 +176,7 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden bg-[#050816] pt-24"
+      className="relative flex items-center overflow-hidden bg-[#050816] pt-28 pb-20 lg:min-h-screen lg:pt-24 lg:pb-0"
     >
       <AuroraBackground />
 
@@ -170,7 +190,7 @@ export default function HeroSection() {
         <div className="absolute bottom-[30%] left-[-10%] w-[120%] h-[1px] bg-gradient-to-r from-transparent via-[#A855F7]/15 to-transparent -rotate-12 blur-[1px]" />
       </div>
 
-      <div className="section-container relative z-10 py-20 lg:py-0 w-full">
+      <div className="section-container relative z-10 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-8">
           
           {/* Left: Text Content (55%) */}
@@ -213,10 +233,10 @@ export default function HeroSection() {
           </div>
 
           {/* Right: Interactive 3D Scene (45%) */}
-          <div className="w-full lg:w-[45%] flex justify-center items-center relative h-[280px] sm:h-[380px] lg:h-[500px] overflow-visible my-12 lg:my-0">
+          <div className="w-full lg:w-[45%] flex justify-center items-center relative overflow-visible mt-6 mb-0 lg:my-0">
             <div
               ref={containerRef}
-              className="relative w-[480px] h-[480px] flex items-center justify-center cursor-pointer select-none scale-[0.5] sm:scale-[0.8] lg:scale-100 origin-center shrink-0"
+              className="hero-universe relative flex items-center justify-center cursor-pointer select-none origin-center shrink-0"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
               style={{ perspective: '1000px' }}
@@ -230,8 +250,10 @@ export default function HeroSection() {
                 
                 {/* 1. Horizontal connecting ring (linking the 3 spheres) */}
                 <div
-                  className="absolute w-[440px] h-[100px] rounded-full border-[3px] border-[#0A56FF] pointer-events-none transition-opacity duration-500"
+                  className="absolute rounded-full border-[3px] border-[#0A56FF] pointer-events-none transition-opacity duration-500"
                   style={{
+                    width: 'var(--ring-connect-w)',
+                    height: 'var(--ring-connect-h)',
                     transform: 'rotateX(75deg) rotateY(0deg)',
                     boxShadow: '0 0 15px rgba(10,86,255,0.6), inset 0 0 15px rgba(10,86,255,0.4)',
                     opacity: isHovered ? 0.95 : 0.4,
@@ -240,8 +262,10 @@ export default function HeroSection() {
 
                 {/* 2. Main vertical center ring */}
                 <div
-                  className="absolute w-80 h-80 rounded-full border-[3px] border-[#0A56FF] pointer-events-none transition-opacity duration-500 animate-spin-ring-1"
+                  className="absolute rounded-full border-[3px] border-[#0A56FF] pointer-events-none transition-opacity duration-500 animate-spin-ring-1"
                   style={{
+                    width: 'var(--ring-center-size)',
+                    height: 'var(--ring-center-size)',
                     boxShadow: '0 0 20px rgba(10,86,255,0.6), inset 0 0 20px rgba(10,86,255,0.4)',
                     opacity: isHovered ? 0.95 : 0.3,
                   }}
@@ -251,14 +275,16 @@ export default function HeroSection() {
                 <div
                   className="absolute pointer-events-none transition-opacity duration-500"
                   style={{
-                    transform: 'translate3d(-140px, 0px, 10px)',
+                    transform: 'translate3d(calc(-1 * var(--sphere-offset)), 0px, 10px)',
                     transformStyle: 'preserve-3d',
                     opacity: isHovered ? 0.85 : 0.25,
                   }}
                 >
                   <div
-                    className="w-[170px] h-[170px] rounded-full border-[3px] border-[#0A56FF] animate-spin-child-left"
+                    className="rounded-full border-[3px] border-[#0A56FF] animate-spin-child-left"
                     style={{
+                      width: 'var(--ring-side-size)',
+                      height: 'var(--ring-side-size)',
                       boxShadow: '0 0 15px rgba(10,86,255,0.5), inset 0 0 15px rgba(10,86,255,0.3)',
                     }}
                   />
@@ -268,14 +294,16 @@ export default function HeroSection() {
                 <div
                   className="absolute pointer-events-none transition-opacity duration-500"
                   style={{
-                    transform: 'translate3d(140px, 0px, 10px)',
+                    transform: 'translate3d(var(--sphere-offset), 0px, 10px)',
                     transformStyle: 'preserve-3d',
                     opacity: isHovered ? 0.85 : 0.25,
                   }}
                 >
                   <div
-                    className="w-[170px] h-[170px] rounded-full border-[3px] border-[#0A56FF] animate-spin-child-right"
+                    className="rounded-full border-[3px] border-[#0A56FF] animate-spin-child-right"
                     style={{
+                      width: 'var(--ring-side-size)',
+                      height: 'var(--ring-side-size)',
                       boxShadow: '0 0 15px rgba(10,86,255,0.5), inset 0 0 15px rgba(10,86,255,0.3)',
                     }}
                   />
@@ -283,23 +311,27 @@ export default function HeroSection() {
 
                 {/* 5. Left Bobbing Specular Sphere */}
                 <div
-                  className="absolute w-20 h-20 rounded-full z-10 flex items-center justify-center animate-float-slow"
+                  className="absolute rounded-full z-10 flex items-center justify-center animate-float-slow"
                   style={{
-                    transform: 'translate3d(-140px, 0px, 20px)',
+                    width: 'var(--sphere-side-size)',
+                    height: 'var(--sphere-side-size)',
+                    transform: 'translate3d(calc(-1 * var(--sphere-offset)), 0px, 20px)',
                     background: 'radial-gradient(circle at 35% 35%, #8ba3ff 0%, #0A56FF 25%, #001f80 60%, #000c33 100%)',
                     border: '1px solid rgba(255, 255, 255, 0.35)',
                     boxShadow: 'inset -6px -6px 15px rgba(0,0,0,0.85), inset 8px 8px 16px rgba(255,255,255,0.45), 0 15px 35px rgba(10,86,255,0.25), 0 0 20px rgba(10,86,255,0.2)',
                   }}
                 >
                   {/* Glare specs */}
-                  <div className="absolute top-1.5 left-4.5 w-[45px] h-[22px] bg-gradient-to-b from-white/35 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
-                  <div className="absolute bottom-2 right-4 w-[25px] h-[12px] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1px] rotate-[-15deg] pointer-events-none" />
+                  <div className="absolute top-[8%] left-[10%] w-[55%] h-[25%] bg-gradient-to-b from-white/35 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
+                  <div className="absolute bottom-[10%] right-[10%] w-[30%] h-[15%] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1px] rotate-[-15deg] pointer-events-none" />
                 </div>
 
                 {/* 6. Central Large Specular Sphere */}
                 <div
-                  className="relative w-44 h-44 rounded-full z-10 transition-all duration-500 flex items-center justify-center"
+                  className="relative rounded-full z-10 transition-all duration-500 flex items-center justify-center"
                   style={{
+                    width: 'var(--sphere-center-size)',
+                    height: 'var(--sphere-center-size)',
                     background: 'radial-gradient(circle at 35% 35%, #8ba3ff 0%, #0A56FF 25%, #001f80 60%, #000c33 100%)',
                     border: '1.5px solid rgba(255, 255, 255, 0.45)',
                     boxShadow: 'inset -12px -12px 25px rgba(0,0,0,0.9), inset 16px 16px 30px rgba(255,255,255,0.5), 0 20px 45px rgba(10,86,255,0.35), 0 0 35px rgba(10,86,255,0.25)',
@@ -307,9 +339,9 @@ export default function HeroSection() {
                     transformStyle: 'preserve-3d',
                   }}
                 >
-                  {/* Specular reflection skyline arcs (inspired by the skyline reflections in reference picture) */}
-                  <div className="absolute top-2 left-6 w-[100px] h-[50px] bg-gradient-to-b from-white/45 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
-                  <div className="absolute bottom-4 right-8 w-[60px] h-[30px] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1.5px] rotate-[-15deg] pointer-events-none" />
+                  {/* Specular reflection skyline arcs */}
+                  <div className="absolute top-[8%] left-[10%] w-[55%] h-[25%] bg-gradient-to-b from-white/45 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
+                  <div className="absolute bottom-[10%] right-[10%] w-[30%] h-[15%] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1.5px] rotate-[-15deg] pointer-events-none" />
 
                   {/* Inner ambient glowing light */}
                   <div
@@ -334,17 +366,19 @@ export default function HeroSection() {
 
                 {/* 7. Right Bobbing Specular Sphere */}
                 <div
-                  className="absolute w-20 h-20 rounded-full z-10 flex items-center justify-center animate-float-delayed"
+                  className="absolute rounded-full z-10 flex items-center justify-center animate-float-delayed"
                   style={{
-                    transform: 'translate3d(140px, 0px, 20px)',
+                    width: 'var(--sphere-side-size)',
+                    height: 'var(--sphere-side-size)',
+                    transform: 'translate3d(var(--sphere-offset), 0px, 20px)',
                     background: 'radial-gradient(circle at 35% 35%, #8ba3ff 0%, #0A56FF 25%, #001f80 60%, #000c33 100%)',
                     border: '1px solid rgba(255, 255, 255, 0.35)',
                     boxShadow: 'inset -6px -6px 15px rgba(0,0,0,0.85), inset 8px 8px 16px rgba(255,255,255,0.45), 0 15px 35px rgba(10,86,255,0.25), 0 0 20px rgba(10,86,255,0.2)',
                   }}
                 >
                   {/* Glare specs */}
-                  <div className="absolute top-1.5 left-4.5 w-[45px] h-[22px] bg-gradient-to-b from-white/35 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
-                  <div className="absolute bottom-2 right-4 w-[25px] h-[12px] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1px] rotate-[-15deg] pointer-events-none" />
+                  <div className="absolute top-[8%] left-[10%] w-[55%] h-[25%] bg-gradient-to-b from-white/35 to-transparent rounded-[50%_50%_15%_15%] blur-[0.5px] rotate-[-15deg] pointer-events-none" />
+                  <div className="absolute bottom-[10%] right-[10%] w-[30%] h-[15%] bg-gradient-to-t from-white/15 to-transparent rounded-[10%_10%_50%_50%] blur-[1px] rotate-[-15deg] pointer-events-none" />
                 </div>
 
                 {/* 8. Orbiting Adobe Product Icons */}

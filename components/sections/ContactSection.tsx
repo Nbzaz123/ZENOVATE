@@ -81,7 +81,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#050816]">
+    <section id="contact" className="section-padding relative overflow-hidden bg-[#050816]">
       {/* Background decoration */}
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-[#0A56FF]/5 blur-[120px] pointer-events-none" />
 
@@ -100,7 +100,7 @@ export default function ContactSection() {
           {/* Form container - 7 Cols */}
           <div className="lg:col-span-7">
             <ScrollReveal delay={0.1}>
-              <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/5 bg-white/[0.01]">
+              <div className="glass-card rounded-2xl p-5 sm:p-8 border border-white/5 bg-white/[0.01]">
                 <AnimatePresence mode="wait">
                   {isSubmitted ? (
                     <motion.div
@@ -243,7 +243,7 @@ export default function ContactSection() {
           {/* Info Panel - 5 Cols */}
           <div className="lg:col-span-5 space-y-6">
             <ScrollReveal delay={0.2}>
-              <div className="glass-card rounded-2xl p-6 sm:p-8 border border-white/5 bg-white/[0.01] flex flex-col gap-6">
+              <div className="glass-card rounded-2xl p-5 sm:p-8 border border-white/5 bg-white/[0.01] flex flex-col gap-6">
                 <h3 className="font-display font-bold text-xl text-white">License Benefits</h3>
 
                 <div className="flex gap-4">

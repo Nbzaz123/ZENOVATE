@@ -82,23 +82,17 @@ export default function Navbar() {
           </MagneticButton>
         </div>
 
-        {/* Mobile controls & CTA (Always visible on mobile next to menu toggle) */}
+        {/* Mobile controls & CTA (Always visible on mobile) */}
         <div className="flex md:hidden items-center gap-3 relative z-10">
           <ThemeToggle />
-          <MagneticButton variant="primary" href="#contact" size="sm">
+          <MagneticButton
+            variant="primary"
+            href="#contact"
+            size="sm"
+            className="nav-cta-btn"
+          >
             Get Started
           </MagneticButton>
-          <button
-            className="p-1.5 text-white cursor-pointer"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
         </div>
       </nav>
 

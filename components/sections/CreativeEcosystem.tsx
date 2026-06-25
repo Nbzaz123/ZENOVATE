@@ -58,7 +58,7 @@ export default function CreativeEcosystem() {
             />
           ))}
 
-          <div className="space-y-12 md:space-y-16">
+          <div className="space-y-4 md:space-y-16">
             {ECOSYSTEM_STEPS.map((step, i) => {
               const Icon = (ICON_MAP[step.icon] || Palette) as any;
               const isEven = i % 2 === 0;
@@ -146,7 +146,7 @@ export default function CreativeEcosystem() {
                         }}
                       />
                     </div>
-                    <div className="glass-card rounded-2xl p-6 flex-1">
+                    <div className="glass-card rounded-2xl p-5 md:p-6 flex-1">
                       <div className="flex items-center gap-4 mb-4">
                         <div
                           className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"

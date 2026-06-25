@@ -28,6 +28,17 @@ export default function FloatingElements() {
     setDismissedSticky(true);
   };
 
+  useEffect(() => {
+    if (showSticky) {
+      document.body.style.paddingBottom = '80px';
+    } else {
+      document.body.style.paddingBottom = '0px';
+    }
+    return () => {
+      document.body.style.paddingBottom = '0px';
+    };
+  }, [showSticky]);
+
   return (
     <>
       {/* Floating WhatsApp Button */}
@@ -35,7 +46,10 @@ export default function FloatingElements() {
         href="https://wa.me/message/ZENOVATE" 
         target="_blank"
         rel="noopener noreferrer"
-        className="whatsapp-float flex items-center justify-center text-white"
+        className="whatsapp-float flex items-center justify-center text-white transition-all duration-300"
+        style={{
+          bottom: showSticky ? '106px' : '2rem',
+        }}
         aria-label="Chat with us on WhatsApp"
       >
         <MessageSquare className="w-7.5 h-7.5 fill-white text-[#25D366]" />

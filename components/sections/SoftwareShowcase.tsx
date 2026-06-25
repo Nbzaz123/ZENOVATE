@@ -47,7 +47,7 @@ export default function SoftwareShowcase() {
         {/* Product grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filtered.map((product, i) => (
@@ -62,7 +62,7 @@ export default function SoftwareShowcase() {
               >
                 <ScrollReveal delay={i * 0.04} className="h-full">
                   <div
-                    className="glow-card rounded-2xl p-6 cursor-pointer group h-full flex flex-col justify-between"
+                    className="glow-card rounded-2xl p-5 md:p-6 cursor-pointer group h-full flex flex-col justify-between"
                     style={
                       {
                         '--hover-glow': product.color,
