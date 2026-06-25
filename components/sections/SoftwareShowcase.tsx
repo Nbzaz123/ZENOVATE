@@ -74,7 +74,7 @@ export default function SoftwareShowcase() {
                       <div>
                         {/* Adobe icon */}
                         <div
-                          className="w-16 h-16 rounded-2xl flex items-center justify-center font-display font-black text-2xl select-none mb-5 transition-transform duration-300 group-hover:scale-110"
+                          className="w-[72px] h-[72px] md:w-16 md:h-16 rounded-2xl flex items-center justify-center font-display font-black text-3xl md:text-2xl select-none mb-6 transition-transform duration-300 group-hover:scale-110"
                           style={{
                             backgroundColor: '#000000',
                             color: product.color,
@@ -85,13 +85,13 @@ export default function SoftwareShowcase() {
                           {product.abbr}
                         </div>
 
-                        <h3 className="font-display font-semibold text-white text-lg group-hover:text-white transition-colors">
+                        <h3 className="font-display font-semibold text-white text-[22px] md:text-lg group-hover:text-white transition-colors">
                           {product.name}
                         </h3>
-                        <p className="text-[#94A3B8] text-sm mt-1 font-medium">
+                        <p className="text-[#94A3B8] text-sm mt-1.5 font-medium">
                           {product.tagline}
                         </p>
-                        <p className="text-[#94A3B8]/80 text-xs mt-3 leading-relaxed">
+                        <p className="text-[#94A3B8]/80 text-base md:text-xs mt-3.5 leading-relaxed">
                           {product.description}
                         </p>
                       </div>

@@ -60,7 +60,7 @@ export default function Footer() {
 
       <div className="section-container py-16 relative z-10">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 md:gap-12 lg:gap-8">
           {/* Column 1: Logo & Company Info */}
           <div className="lg:col-span-2 flex flex-col items-center text-center lg:items-start lg:text-left">
             <Link href="/" className="flex items-center gap-2.5 mb-5">

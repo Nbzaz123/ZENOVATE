@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import SectionHeading from '@/components/ui/SectionHeading';
+import MagneticButton from '@/components/ui/MagneticButton';
 import { ABOUT_FEATURES } from '@/lib/constants';
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -162,14 +163,14 @@ export default function AboutSection() {
       <div className="absolute top-[30%] left-[10%] w-[350px] h-[350px] bg-radial from-[#0A56FF]/3 via-[#A855F7]/2 to-transparent rounded-full blur-[80px] pointer-events-none" />
 
       <div className="section-container">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           
           {/* Left: Interactive 3D Sphere (visual replacement for the box) */}
           <ScrollReveal direction="left">
-            <div className="w-full flex justify-center items-center relative min-h-[260px] sm:min-h-[340px] lg:min-h-[420px] py-4">
+            <div className="w-full flex justify-center items-center relative h-[260px] sm:h-[340px] lg:h-[420px] overflow-visible my-10 lg:my-0">
               <div
                 ref={containerRef}
-                className="relative w-[400px] h-[400px] flex items-center justify-center cursor-pointer select-none scale-[0.65] sm:scale-[0.8] lg:scale-100 origin-center -my-16 sm:my-0"
+                className="relative w-[400px] h-[400px] flex items-center justify-center cursor-pointer select-none scale-[0.6] sm:scale-[0.8] lg:scale-100 origin-center shrink-0"
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
                 style={{ perspective: '1000px' }}
@@ -295,11 +296,12 @@ export default function AboutSection() {
             <SectionHeading
               label="ABOUT US"
               title="Creative Solutions Built for Modern Creators"
-              align="left"
+              align="center"
+              className="lg:text-left lg:items-start"
             />
 
             <ScrollReveal delay={0.1}>
-              <p className="text-body-lg text-text-secondary mt-6 mb-10">
+              <p className="text-body-lg text-text-secondary mt-6 mb-10 text-center lg:text-left max-w-xl mx-auto lg:mx-0">
                 Zenovate Solutions provides seamless access to the complete Adobe
                 Creative Cloud ecosystem. We connect creative professionals,
                 designers, editors, marketers, and businesses with the
@@ -309,26 +311,26 @@ export default function AboutSection() {
               </p>
             </ScrollReveal>
 
-            <div className="space-y-5">
+            <div className="space-y-8 max-w-md mx-auto lg:mx-0">
               {ABOUT_FEATURES.map((feature, i) => {
                 const Icon = (ICON_MAP[feature.icon] || Brush) as any;
                 return (
                   <ScrollReveal key={feature.title} delay={0.15 + i * 0.08}>
-                    <div className="flex gap-4 items-start">
+                    <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start text-center sm:text-left">
                       <div
-                        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                        className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
                         style={{
                           background:
                             'linear-gradient(135deg, #0A56FF, #A855F7)',
                         }}
                       >
-                        <Icon className="w-5 h-5 text-white" />
+                        <Icon className="w-6 h-6 text-white" />
                       </div>
                       <div>
-                        <h4 className="font-semibold text-text-primary text-sm">
+                        <h4 className="font-semibold text-text-primary text-base">
                           {feature.title}
                         </h4>
-                        <p className="text-text-secondary text-sm mt-0.5">
+                        <p className="text-text-secondary text-sm mt-1">
                           {feature.description}
                         </p>
                       </div>
@@ -336,6 +338,13 @@ export default function AboutSection() {
                   </ScrollReveal>
                 );
               })}
+            </div>
+
+            {/* Mobile-only CTA & Desktop alignment */}
+            <div className="mt-12 flex justify-center lg:justify-start">
+              <MagneticButton href="#contact" variant="primary" className="w-full sm:w-auto text-center justify-center">
+                Get Started
+              </MagneticButton>
             </div>
           </div>
         </div>

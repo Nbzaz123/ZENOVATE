@@ -137,28 +137,28 @@ export default function CreativeEcosystem() {
 
                   {/* Mobile: all left-aligned */}
                   <div className="md:hidden flex items-start gap-6">
-                    <div className="flex-shrink-0 relative z-10 mt-1">
+                    <div className="flex-shrink-0 relative z-10 mt-3">
                       <div
-                        className="w-3 h-3 rounded-full"
+                        className="w-3.5 h-3.5 rounded-full"
                         style={{
                           background: step.color,
                           boxShadow: `0 0 12px ${step.color}60`,
                         }}
                       />
                     </div>
-                    <div className="glass-card rounded-2xl p-5 flex-1">
-                      <div className="flex items-center gap-3 mb-2">
+                    <div className="glass-card rounded-2xl p-6 flex-1">
+                      <div className="flex items-center gap-4 mb-4">
                         <div
-                          className="w-8 h-8 rounded-lg flex items-center justify-center"
+                          className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                           style={{ background: step.color }}
                         >
-                          <Icon className="w-4 h-4 text-white" />
+                          <Icon className="w-6 h-6 text-white" />
                         </div>
-                        <h3 className="font-display font-semibold text-white">
+                        <h3 className="font-display font-semibold text-white text-lg">
                           {step.title}
                         </h3>
                       </div>
-                      <p className="text-sm text-[#94A3B8]">
+                      <p className="text-[#94A3B8] text-base leading-relaxed">
                         {step.description}
                       </p>
                     </div>

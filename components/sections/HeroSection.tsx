@@ -170,33 +170,33 @@ export default function HeroSection() {
         <div className="absolute bottom-[30%] left-[-10%] w-[120%] h-[1px] bg-gradient-to-r from-transparent via-[#A855F7]/15 to-transparent -rotate-12 blur-[1px]" />
       </div>
 
-      <div className="section-container relative z-10 py-12 lg:py-0 w-full">
-        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-8">
+      <div className="section-container relative z-10 py-20 lg:py-0 w-full">
+        <div className="flex flex-col lg:flex-row items-center gap-14 lg:gap-8">
           
           {/* Left: Text Content (55%) */}
           <div className="w-full lg:w-[55%] flex flex-col justify-center text-center lg:text-left px-4 sm:px-6 lg:px-0 max-w-2xl lg:max-w-none mx-auto lg:mx-0">
             <span
               ref={labelRef}
-              className="text-label-caps text-[#0A56FF] tracking-[0.25em] inline-block mb-6 font-semibold"
+              className="text-label-caps text-[#0A56FF] tracking-[0.25em] inline-block mb-8 lg:mb-6 font-semibold"
             >
               ZENOVATE SOLUTIONS
             </span>
 
-            <h1 ref={headingRef} className="text-display-hero text-white mb-6">
+            <h1 ref={headingRef} className="text-display-hero text-white mb-8 lg:mb-6">
               Unlock the Full Power of
-              <span className="text-gradient-aurora block mt-2 leading-none py-1">
+              <span className="text-gradient-aurora block mt-3 lg:mt-2 leading-none py-1">
                 Adobe Creative Cloud
               </span>
             </h1>
 
             <p
               ref={subRef}
-              className="text-body-lg text-[#94A3B8] max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed font-normal"
+              className="text-body-lg text-[#94A3B8] max-w-xl mx-auto lg:mx-0 mb-12 lg:mb-10 leading-relaxed font-normal"
             >
               Access verified Adobe Creative Cloud subscriptions with instant setup, 24/7 technology support, and seamless license updates tailored for creators.
             </p>
 
-            <div ref={ctaRef} className="flex flex-col sm:flex-row gap-4 sm:gap-6 items-stretch sm:items-center justify-center lg:justify-start w-full max-w-md mx-auto lg:mx-0">
+            <div ref={ctaRef} className="flex flex-col sm:flex-row gap-5 items-stretch sm:items-center justify-center lg:justify-start w-full max-w-md mx-auto lg:mx-0">
               <a
                 href="#contact"
                 className="btn-magnetic btn-magnetic-primary px-8 py-4 text-center justify-center font-extrabold tracking-wide w-full sm:w-auto"
@@ -213,10 +213,10 @@ export default function HeroSection() {
           </div>
 
           {/* Right: Interactive 3D Scene (45%) */}
-          <div className="w-full lg:w-[45%] flex justify-center items-center relative min-h-[300px] sm:min-h-[400px] lg:min-h-[500px] py-4">
+          <div className="w-full lg:w-[45%] flex justify-center items-center relative h-[280px] sm:h-[380px] lg:h-[500px] overflow-visible my-12 lg:my-0">
             <div
               ref={containerRef}
-              className="relative w-[480px] h-[480px] flex items-center justify-center cursor-pointer select-none scale-[0.6] sm:scale-[0.8] lg:scale-100 origin-center -my-20 sm:my-0"
+              className="relative w-[480px] h-[480px] flex items-center justify-center cursor-pointer select-none scale-[0.5] sm:scale-[0.8] lg:scale-100 origin-center shrink-0"
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
               style={{ perspective: '1000px' }}

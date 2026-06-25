@@ -92,7 +92,7 @@ export default function TestimonialsCarousel() {
 
         <div className="mt-16 max-w-4xl mx-auto relative px-4 md:px-12">
           {/* Main Card Area with AnimatePresence */}
-          <div className="relative min-h-[300px] md:min-h-[260px] flex items-center justify-center">
+          <div className="relative min-h-[360px] sm:min-h-[280px] md:min-h-[260px] flex items-center justify-center">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={currentIndex}
@@ -132,7 +132,7 @@ export default function TestimonialsCarousel() {
                       <p className="font-display font-semibold text-white text-base">
                         {item.name}
                       </p>
-                      <p className="text-[#94A3B8] text-xs">
+                      <p className="text-[#94A3B8] text-sm md:text-xs mt-0.5">
                         {item.role} &bull; <span className="text-white/60">{item.company}</span>
                       </p>
                     </div>
